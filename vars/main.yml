@@ -1,3 +1,6 @@
 #SPDX-License-Identifier: MIT-0
----
 # vars file for vector-role
+
+vector_package_name: "vector_{{ vector_version }}-1_amd64.deb"
+vector_download_url: "https://timber.io{{ vector_version }}/{{ vector_package_name }}"
+vector_service_name: "vector"

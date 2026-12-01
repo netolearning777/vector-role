@@ -1,7 +1,8 @@
 [sources.in]
-type = "stdin"
+type = "{{ vector_source_type }}"
 
 [sinks.out]
-type = "console"
+type = "{{ vector_sink_type }}"
 inputs = ["in"]
-encoding.codec = "json"
+encoding.codec = "{{ vector_encoding_codec }}"
+
