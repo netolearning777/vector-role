@@ -1,0 +1,29 @@
+#SPDX-License-Identifier: MIT-0
+# tasks file for vector-role
+
+- name: Download Vector deb package
+  ansible.builtin.get_url:
+    url: "{{ vector_url }}"
+    dest: "/tmp/vector_{{ vector_version }}.deb"
+    mode: "0644"
+
+- name: Install Vector
+  ansible.builtin.apt:
+    deb: "/tmp/vector_{{ vector_version }}.deb"
+  become: true
+
+- name: Configure Vector
+  ansible.builtin.template:
+    src: vector.toml.j2
+    dest: /etc/vector/vector.toml
+    mode: "0644"
+  become: true
+  notify: Restart vector service
+
+- name: Start and enable Vector service
+  ansible.builtin.service:
+    name: vector
+    state: started
+    enabled: true
+  become: true
+
