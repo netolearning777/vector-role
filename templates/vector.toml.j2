@@ -1,8 +1,11 @@
 [sources.in]
 type = "{{ vector_source_type }}"
+include = ["/var/log/*.log"]
 
 [sinks.out]
 type = "{{ vector_sink_type }}"
 inputs = ["in"]
-encoding.codec = "{{ vector_encoding_codec }}"
-
+endpoint = "{{ vector_clickhouse_endpoint }}"
+database = "{{ vector_clickhouse_database }}"
+table = "{{ vector_clickhouse_table }}"
+skip_unknown_fields = true
