@@ -2,9 +2,6 @@
 # defaults file for vector-role
 
 vector_version: "0.34.1"
-vector_package_name: "vector_{{ vector_version }}-1_amd64.deb"
-vector_download_url: "https://timber.io{{ vector_version }}/{{ vector_package_name }}"
-vector_service_name: "vector"
 
 vector_config_dir: "/etc/vector"
 vector_data_dir: "/var/lib/vector"
