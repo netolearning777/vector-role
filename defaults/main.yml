@@ -4,5 +4,6 @@
 vector_version: "0.34.1"
 vector_config_dir: "/etc/vector"
 vector_data_dir: "/var/lib/vector"
+vector_source_type: "file"
 
 
