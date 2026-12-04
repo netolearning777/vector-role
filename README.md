@@ -1,38 +1,57 @@
-Role Name
-=========
+# vector-role
 
-A brief description of the role goes here.
+Ansible-роль для установки агента сбора логов **Vector** (из `.deb`-пакета) и его настройки для отправки системных логов в **ClickHouse**.
 
-Requirements
-------------
+## Требования
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+* Ansible версии `2.14` и выше.
+* Целевые хосты: Debian / Ubuntu (`amd64`).
+* Доступ в интернет на целевом хосте для загрузки пакета с GitHub Releases.
+* Запущенный сервер ClickHouse, доступный по HTTP-протоколу.
 
-Role Variables
---------------
+## Переменные роли
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+### Переменные по умолчанию (`defaults/main.yml`)
 
-Dependencies
-------------
+| Переменная | Значение по умолчанию | Описание |
+| :--- | :--- | :--- |
+| `vector_version` | `"0.34.1"` | Версия Vector для установки. |
+| `vector_config_dir` | `"/etc/vector"` | Директория хранения конфигурации `vector.yaml`. |
+| `vector_data_dir` | `"/var/lib/vector"` | Директория для хранения данных и буферов Vector. |
+| `vector_source_type` | `"file"` | Тип источника данных (`sources.in.type`). |
+| `vector_sink_type` | `"clickhouse"` | Тип приёмника данных (`sinks.out.type`). |
+| `vector_clickhouse_endpoint` | `"http://localhost:8123"` | HTTP-эндпоинт сервера ClickHouse. |
+| `vector_clickhouse_database` | `"logs"` | Имя базы данных в ClickHouse. |
+| `vector_clickhouse_table` | `"access_logs"` | Имя таблицы в ClickHouse. |
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+### Внутренние переменные (`vars/main.yml`)
 
-Example Playbook
-----------------
+| Переменная | Значение | Описание |
+| :--- | :--- | :--- |
+| `vector_package_name` | `"vector_{{ vector_version }}-1_amd64.deb"` | Имя загружаемого `.deb`-пакета. |
+| `vector_download_url` | `"https://github.com{{ vector_version }}/vector_{{ vector_version }}-1_amd64.deb"` | URL для скачивания пакета. |
+| `vector_service_name` | `"vector"` | Имя systemd-сервиса. |
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+## Зависимости
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+Зависимости от других ролей отсутствуют.
 
-License
--------
+## Пример использования
 
-BSD
+```yaml
+---
+- name: Install and configure Vector
+  hosts: vector
+  become: true
+  vars:
+    vector_clickhouse_endpoint: "http://10.0.1.15:8123"
+    vector_clickhouse_database: "logs"
+    vector_clickhouse_table: "access_logs"
+  roles:
+    - vector-role
+```
 
-Author Information
-------------------
+## Лицензия
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+MIT
+
